@@ -1,7 +1,5 @@
-Welcome to the PACE Home wiki!
-
-This is a Wiki for testing Stuff!!!!
+Welcome to the bikeman-root wiki!
 
 
-[[Technical Documentation]](https://github.com/radanii/PACE/wiki/Technical-Documentation)
+**[Push Messaging](https://github.com/radanii/PACE/wiki/Technical-Documentation)**
 
