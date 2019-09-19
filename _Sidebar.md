@@ -1,4 +1,4 @@
-**[Home](https://github.com/radanii/PACE/wiki/Home)** » [Technical Documentation](https://github.com/radanii/PACE/wiki/Home)
+**[Home](https://github.com/radanii/PACE/wiki/Home)**
 
 * [Home](https://github.com/radanii/PACE/wiki/Home)
 * [Push Messaging](https://github.com/radanii/PACE/wiki/Push-Messaging)
