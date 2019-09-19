@@ -1,7 +1,7 @@
 * [Home](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Home)
 * [Push Messaging](https://github.com/velocitymob/bikeman-root/wiki/Push-Messaging)
   * [Firebase](https:///github.com/velocitymob/bikeman-root/wiki/Push-Messaging%3A-Firebase)
-    * [Setting Up](https://github.com/velocitymob/bikeman-root/wiki/Push-Messaging%3A-Firebase%3A-Secoond)
+    * [Setting Up](https://github.com/velocitymob/bikeman-root/wiki/Push-Messaging%3A-Firebase%3B-Secoond)
   * [Bikeman](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Usage%3A-Command-line-modifiers)
 * [Roadmap](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Roadmap)
 
