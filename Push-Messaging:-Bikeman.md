@@ -1,17 +1,172 @@
-**[HOME](https://github.com/radanii/PACE/wiki/Home)** > **[Push Messaging](https://github.com/radanii/PACE/wiki/Push-Messaging)**
+**[HOME](https://github.com/radanii/PACE/wiki/Home)** > **[Push Messaging](https://github.com/radanii/PACE/wiki/Push-Messaging)** > [Bikeman]()
 
 This is the entry Page for the Feature Push Messaging!
 
-* 1 [xxx](https://github.com/radanii/PACE/wiki/Push-Messaging#1-overview)
-* 2 [xxx](https://github.com/radanii/PACE/wiki/Push-Messaging#2-requirements)
-  * 2.1 [xxx](https://github.com/radanii/PACE/wiki/Push-Messaging#21-client-side-requirements)
-  * 2.2 xxx
-* 3 xxx
+#Content
 
-## 1. xxx
+* 1 [Concept](https://github.com/radanii/PACE/wiki/Push-Messaging#1-overview)
+  * 1.1 [Database]
+  * 1.2 [Workflow]
+* 2 [Implementation]
+  * 2.1 [router.js]
+  * 2.2 [service.js]
+  * 2.3 [controller.js]
+  * 2.4 [REST-Controller]
+  * 2.5 [Service-Class]
+  * 2.6 [Repository]
 
-Lorem Ipsum
 
-## 2. xxx
+## 1. Concept
+Firebase is a Push-Messaging Service provided by Google. With the Firebase FCM and Firebase Admin SDK we are able to send Push-Messages from our Server to all Clients that has our App installed. With the Admin SDK, which we will use, Google provides us with a prepared API to send Push Messages. The other approach is to build the HTTP-Messages by yourself. See HTTP.1 API for Firebase!
+### 1.1 Database
+For each App installed on a particular Device, Firebase gives us an "instanceID". The instanceID is a unique Identifier-Token which represents the Device on which the App is installed. The Token will be refreshed on following scenarios.
+
+The app deletes Instance ID
+The app is restored on a new device
+The user uninstalls/reinstall the app
+The user clears app data.
+This instanceID needs to be saved persistent. In our scenario we will have 2 possible conditions:
+
+User is not logged in, but App is installed.
+User is logged in (a persistentToken is present(session))
+The User will have the option to turn ON/OFF Pushnotifications.
+
+Additionally we want to save sent Messages. 
+
+### 1.2 Workflow
+
+Most of the Time the Backend will process Pushnotification automatically on certain patterns. For ex: -station shutdown, -station full, etc... Additionally we want to send "special" Messages manually.
+
+An Admin will have the ability to send Pushnotificaton-Messages via BikeMan-Frontend.
+The Admin is capable to set following things:
+
+- Sent to -> to which User we want to send Messages(ALL/ONE/GROUP?)
+- Message Title -> Title which will be displayed on Users device
+- Message Notificaiotn -> The Message
+- Message Data -> (Optional) We can send Data in form of JSON(Key-Value)
+
+Furthermore he can see all sent Pushmessages in the Pushmessaginghistory.
+
+## 2. Implementation
+We will start at the GUI-side and go down till we end in the Database.
+
+The GUI of our Pushmessaging-Service contains of 2 Views(HTML).
+
+1. The Main view(pushMessagingMain.html) -> Provides control for Pushmessages
+
+2. The History view(pushMessagingHistory.html) -> Shows sent Pushmessages
+
+The JS Webcontrollers can be found in package ``` webapp.scripts.pushmessaging ```
+
+Our REST-API can be found in ``` de.rwth.idsg.bikeman.web.rest   ```
+
+The API-Endpoint for Pushmessages is : ``` ../api/pushMessage ```
+### 2.1 router.js
+_Routes the http request to the right Controller and right templates_
+
+```
+bikeManApp
+    .config(['$stateProvider', '$httpProvider', '$translateProvider', 'USER_ROLES',
+        function ($stateProvider, $httpProvider, $translateProvider, USER_ROLES) {
+            $stateProvider
+                .state('pushMessagesHistory', {
+                    url: '/pushMessage',
+                    templateUrl: 'views/pushMessagingHistory.html',
+                    controller: 'PushMessageHistoryController',
+                    resolve:{
+                        resolvedPushMessages: ['PushMessage', function (PushMessages) {
+                            return PushMessages.getAll();
+                       }],
+
+                    },
+                    access: {
+                        authorizedRoles: [USER_ROLES.all]
+                    }
+                })
+                .state('pushMessagesMain', {
+                    url: '/pushMessage/create/',
+                    templateUrl: 'views/pushMessagingMain.html',
+                    controller: 'PushMessageMainController',
+                    access: {
+                        authorizedRoles: [USER_ROLES.all]
+                    }
+                })
+
+
+        }]);
+```
+
+### 2.2 service.js
+_Maps self defined Methods to the REST-API(part)_
+```
+bikeManApp.factory('PushMessage', ['$resource',
+    function ($resource) {
+        return $resource('api/pushMessage', {}, {
+            'getAll': { method: 'GET', isArray: true},
+        });
+    }]);
+```
+### 2.3 controller.js
+
+- The PushMessageHistoryController:
+  Gets the Pushmessage we got from our API and stores them in $scope so we can access it on GUI-Side
+
+```
+bikeManApp.controller('PushMessageHistoryController', ['$scope', 'resolvedPushMessages',
+    function ($scope, resolvedPushMessages) {
+
+        $scope.sfPushMessages = resolvedPushMessages;
+
+        //  $scope.pushMessage = [];
+
+    }]);
+```
+
+- The PushMessageMainController
+  Saves a pushMessage to Database -> $scope.saveMessage
+
+```
+bikeManApp.controller('PushMessageMainController', ['$scope', 'PushMessage', '$timeout',
+    function ($scope, PushMessage, $timeout) {
+
+        $scope.pmessage = null;
+        $scope.createSuccess = false;
+
+        $scope.create = function () {
+
+            $scope.$broadcast('show-errors-check-validity');
+
+            if ($scope.form.$invalid) {
+                return;
+            }
+
+            PushMessage.save($scope.pmessage,
+                function () {
+                    $scope.createSuccess = true;
+                    $scope.clear();
+                    $timeout(function () {
+                        $scope.createSuccess = false;
+                    }, 1000);
+                });
+        };
+
+        $scope.clear = function () {
+            $scope.$broadcast('show-errors-reset');
+            $scope.pmessage = null;
+        };
+
+    }]);
+
+```
+
+### 2.4 REST-Controller
+
+The API-Logic can be found in package ``` de.rwth.idsg.bikeman.web.rest``` in the File ``` PushMessageResource.java```
+For full API-Documentation see: [LINK TO API PAGE]
+
+
+
+### 2.5 Service-Class
+### 2.6 Repository
 
 
