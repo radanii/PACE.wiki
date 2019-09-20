@@ -21,8 +21,8 @@
 
 ## 1. Current internal related
 
-* [Get pushmessages history]() : `GET /api/pushMessage`
-* [Save pushmessage]()           : `POST /api/pushMessage`
+* [Get pushmessages history](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#311-get) : `GET /api/pushMessage`
+* [Save pushmessage](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#332-post)           : `POST /api/pushMessage`
 
 
 ## 2. Current external related
@@ -30,11 +30,11 @@
 Each endpoint manipulates information related to the Users-Device whose
 Token is provided with the request:
 
-* [Add Firebase Token]() : `POST /api/pushMessage/firebaseToken`
-* [Delete Firebase Token]() : `DELETE /api/pushMessage/firebaseToken`
-* [Change subscription]() : `POST /api/pushMessage/subscribed/{subscribed}`
-* [on Login]() : `POST /api/pushMessage/login`
-* [on Logout]() : `POST /api/pushMessage/logout/`
+* [Add Firebase Token](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#321-post) : `POST /api/pushMessage/firebaseToken`
+* [Delete Firebase Token]((https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#322-delete) : `DELETE /api/pushMessage/firebaseToken`
+* [Change subscription](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#331-post) : `POST /api/pushMessage/subscribed/{subscribed}`
+* [on Login](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#341-post) : `POST /api/pushMessage/login`
+* [on Logout](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#351-post) : `POST /api/pushMessage/logout/`
 
 ## 3. Details
 
