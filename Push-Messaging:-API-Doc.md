@@ -31,7 +31,7 @@ Each endpoint manipulates information related to the Users-Device whose
 Token is provided with the request:
 
 * [Add Firebase Token](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#321-post) : `POST /api/pushMessage/firebaseToken`
-* [Delete Firebase Token]((https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#322-delete) : `DELETE /api/pushMessage/firebaseToken`
+* [Delete Firebase Token](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#322-delete) : `DELETE /api/pushMessage/firebaseToken`
 * [Change subscription](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#331-post) : `POST /api/pushMessage/subscribed/{subscribed}`
 * [on Login](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#341-post) : `POST /api/pushMessage/login`
 * [on Logout](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#351-post) : `POST /api/pushMessage/logout/`
