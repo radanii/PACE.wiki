@@ -160,7 +160,7 @@ bikeManApp.controller('PushMessageMainController', ['$scope', 'PushMessage', '$t
 ### 2.4 REST-Controller
 
 The API-Logic can be found in package ``` de.rwth.idsg.bikeman.web.rest``` in the File ``` PushMessageResource.java```
-For full API-Documentation see: [LINK TO API PAGE]
+For full API-Documentation see: [API-Doc](https://github.com/velocitymob/bikeman-root/wiki/Push-Messaging%3A-API-Doc)
 
 ```
 @Slf4j
