@@ -11,7 +11,7 @@ This is the entry Page for the feature Push Messaging!
   * 3.2 [Quick-Setup](https://github.com/radanii/PACE/wiki/Push-Messaging#32-quick-setup)
   * 3.3 [Firebase with Maven](https://github.com/radanii/PACE/wiki/Push-Messaging#33-firebase-with-maven)
     * 3.3.1 [Add dependencies to 'pom.xml'](https://github.com/radanii/PACE/wiki/Push-Messaging#331-add-dependencies-to-pomxml)
-    * 3.3.2 Private Firebase-project Key
+    * 3.3.2 [Private Firebase-project Key](https://github.com/radanii/PACE/wiki/Push-Messaging#332-private-firebase-project-key)
     * 3.3.3 Init SDK
       * 3.3.3.1 Using Enviroment Variables
       * 3.3.3.2 Using OAuth 2.0 refresh token - Currently used
