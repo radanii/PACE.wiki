@@ -164,9 +164,97 @@ bikeManApp.controller('PushMessageMainController', ['$scope', 'PushMessage', '$t
 The API-Logic can be found in package ``` de.rwth.idsg.bikeman.web.rest``` in the File ``` PushMessageResource.java```
 For full API-Documentation see: [LINK TO API PAGE]
 
+```
+@Slf4j
+@RestController
+@RequestMapping("/api/pushMessage")    // better solution
+public class PushMessageResource {
 
+    @Autowired private PushMessageService pushMessageService;
+
+    @Timed
+    @RequestMapping( method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<ViewPushMessageDTO> getPushMessageHistory() {
+        return pushMessageService.getPushMessageHistory();
+    }
+
+    @Timed
+    @RequestMapping(method = RequestMethod.POST)
+    public void sendPushMessage(@Valid @RequestBody ViewPushMessageDTO pmessageDTO) throws Exception {
+         pushMessageService.sendPushMessage(pmessageDTO);
+    }
+
+```
 
 ### 2.5 Service-Class
+
+_For full Implementatin go to Code!_
+
+```
+@Service
+@Transactional
+@Lazy
+public class PushMessageService extends FirebaseMessagingService {
+ // EXTENDS FIREBASE SDK !!!!!!! With implemented classes
+    private enum FindType {ALL, INIDLOGGED, INIDNOTLOGGED};
+
+
+    @Autowired
+    private PushMessageRepository pushMessageRepository;
+    @Autowired
+    private PersistentTokenRepository persistentTokenRepository;
+
+    public List<ViewPushMessageDTO> getPushMessageHistory() {
+        return pushMessageRepository.findAll();
+    }
+
+    private void savePushMessage(ViewPushMessageDTO dto) {
+        pushMessageRepository.insertToDB(dto);
+    }
+
+    public  void deleteInstanceID(MapPushWithPersitentTokenDTO instanceDTO){
+        pushMessageRepository.deleteInstanceID(instanceDTO.getInstanceID());
+    }
+
+    public void loadPersitentToken(MapPushWithPersitentTokenDTO instanceDTO){
+        pushMessageRepository.loadPersistentToken(instanceDTO);
+    }
+
+    public void unloadPersitentToken(MapPushWithPersitentTokenDTO instanceDTO) {
+        pushMessageRepository.unloadPersistentToken(instanceDTO);
+    }
+
+    public void changeSubscriptionStatus(MapPushWithPersitentTokenDTO instanceDTO, boolean subscribed) {
+       ViewPushMessageTokenDTO myToken = pushMessageRepository.getInstanceToken(instanceDTO.getInstanceID());
+       pushMessageRepository.changeSubscriptionStatus(myToken, subscribed);
+
+    }
+
+
+}
+```
+
 ### 2.6 Repository
 
+The Repository holds CRUD-operations on Database `de.rwth.idsg.bikeman.repository`
+
+```
+public interface PushMessageRepository  {
+     enum FindType {ALL, INIDLOGGED, INIDNOTLOGGED};
+
+    void insertToDB(ViewPushMessageDTO dto) throws DatabaseException;
+    void insertToDB(ViewPushMessageTokenDTO myToken) throws DatabaseException;
+    List<ViewPushMessageDTO> findAll() throws DatabaseException;
+    BigInteger checkInstanceID(String instanceID);
+    List<ViewPushMessageTokenDTO> getInstanceIDS(FindType findType) throws DatabaseException;
+    ViewPushMessageTokenDTO getInstanceToken(String instanceID);
+    void changeSubscriptionStatus(ViewPushMessageTokenDTO myToken, boolean subscribed);
+    void unloadPersistentToken(MapPushWithPersitentTokenDTO instanceDTO);
+    void deleteInstanceID(String instanceID);
+    void loadPersistentToken(MapPushWithPersitentTokenDTO instanceDTO);
+
+}
+
+
+```
 
