@@ -6,10 +6,17 @@
 * 2 [Current external related]()
 * 3 [Details]()
   * 3.1 [Pushmessage History : /pushMessage]
+    * 3.1.1 [GET]()
+    * 3.1.2 [POST]()
   * 3.2 [/pushMessage/firebaseToken]
+    * 3.2.1 [POST]()
+    * 3.2.2 [DELETE]()
   * 3.3 [/pushMessage/subscribed]
+    * 3.3.1 [POST]
   * 3.4 [/pushMessage/login]
+    * 3.4.1 [POST]
   * 3.5 [/pushMessage/logout]
+    * 3.5.1 [POST]
 
 
 ## 1. Current internal related
@@ -31,8 +38,9 @@ Token is provided with the request:
 
 ## 3. Details
 
-### 3.1 Get Pushmessage History: /pushMessage
+### 3.1 Pushmessage History:
 
+#### 3.1.1 GET
 ----
   Returns data about sent Pushmessages
 
@@ -82,7 +90,7 @@ public class ViewPushMessageDTO {
 
 - Display all Information about sent Messages. Will be used to track Messages. Optional -> Statistics!
 
-### POST /pushMessage
+#### 3.3.2 POST 
 ----
   _Saves one Pushmessage in Database_
 
@@ -132,8 +140,8 @@ public class ViewPushMessageDTO {
 
 - Display all Information about sent Messages. Will be used to track Messages. Optional -> Statistics!
 
-### 3.2 POST Firebase Token: /pushMessage/firebaseToken
-
+### 3.2 Firebase Token:
+#### 3.2.1 POST
 ----
   _Saves instanceID in Database_
 
@@ -189,7 +197,7 @@ JSON:
   - instanceID (required)
   - series (optional)
 
-### DELETE Firebase Token: /pushMessage/firebaseToken
+#### 3.2.2 DELETE 
 
 ----
   _Deletes a instanceID/series relation in Database_
@@ -246,8 +254,8 @@ JSON:
   - instanceID (required)
   - series (not relevant)
 
-### 3.3 POST Change Subscription: /pushMessage/subscribed/{subscribed}
-
+### 3.3 Change Subscription:
+#### 3.3.1 POST
 ----
   _Subscribes/unsubscribes instanceID from Messaging Service_
 
@@ -302,8 +310,8 @@ JSON:
   - instanceID (required)
   - series (not relevant)
 
-### 3.4 POST Login: /pushMessage/login
-
+### 3.4 Login: 
+#### 3.4.1 POST
 ----
   _Maps instanceID with series(Session) -relation_
 
@@ -358,7 +366,8 @@ JSON:
   - instanceID (required)
   - series (required)
 
-### 3.5 POST Logout: /pushMessage/logout
+### 3.5 Logout: 
+#### 3.5.1 POST
 
 ----
   _Unloads instanceID with series(Session) -relation_
