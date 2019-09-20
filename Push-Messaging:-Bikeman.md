@@ -1,8 +1,6 @@
 **[HOME](https://github.com/radanii/PACE/wiki/Home)** > **[Push Messaging](https://github.com/radanii/PACE/wiki/Push-Messaging)** > **[Bikeman](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman)**
 
-This is the entry Page for the Feature Push Messaging!
-
-#Content
+# Content
 
 * 1 [Concept](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#1-concept)
   * 1.1 [Database](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#11-database)
