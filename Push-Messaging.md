@@ -17,5 +17,14 @@ Firebase, in our Case, the FCM(Firebase Cloud Messaging) is a Service provided b
 
 ## 2. Requirements
 ### 2.1 Client Side Requirements
-Text tex text
+Client Side Requirements
+  - Android 4.1 or higher
+  - Gradle
+  - Google Play Store App installed
+
+### 2.2 Server Side Requirements
+  - Able to send properly formatted messages requests to the FCM-Backend
+  - Able to handle requests and resend them using exponential back-off, in order to handle different Status-Code responses
+  - Able to securely store server authorization credentials and client registration Tokens
+
 
