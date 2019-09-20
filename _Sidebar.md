@@ -5,4 +5,4 @@
 * [Push Messaging](https://github.com/radanii/PACE/wiki/Push-Messaging)
   * [Firebase](https:///github.com/radanii/PACE/wiki/Push-Messaging%3A-Firebase)
   * [Bikeman](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman)
-  * [API-Doc]()
+  * [API-Doc]((https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc)
