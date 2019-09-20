@@ -1,4 +1,4 @@
-**[HOME](https://github.com/radanii/PACE/wiki/Home)** > **[Push Messaging](https://github.com/radanii/PACE/wiki/Push-Messaging)** > **[Firebase](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Firebase)
+**[HOME](https://github.com/radanii/PACE/wiki/Home)** > **[Push Messaging](https://github.com/radanii/PACE/wiki/Push-Messaging)** > **[Firebase](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Firebase)**
 
 This is the entry Page for the feature Push Messaging!
 
