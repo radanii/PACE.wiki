@@ -10,7 +10,7 @@ This is the entry Page for the feature Push Messaging!
   * 3.1 [Firebase Admin SDK](https://github.com/radanii/PACE/wiki/Push-Messaging#31-firebase-admin-sdk)
   * 3.2 [Quick-Setup](https://github.com/radanii/PACE/wiki/Push-Messaging#32-quick-setup)
   * 3.3 [Firebase with Maven](https://github.com/radanii/PACE/wiki/Push-Messaging#33-firebase-with-maven)
-    * 3.3.1 Add dependencies to 'pom.xml'
+    * 3.3.1 [Add dependencies to 'pom.xml'](https://github.com/radanii/PACE/wiki/Push-Messaging#331-add-dependencies-to-pomxml)
     * 3.3.2 Private Firebase-project Key
     * 3.3.3 Init SDK
       * 3.3.3.1 Using Enviroment Variables
