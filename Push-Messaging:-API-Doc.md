@@ -5,11 +5,11 @@
 * 1 [Current internal related]()
 * 2 [Current external related]()
 * 3 [Details]()
-  * 3.1 [Get Pushmessage History : /pushMessage]
+  * 3.1 [Pushmessage History : /pushMessage]
   * 3.2 [/pushMessage/firebaseToken]
-  * 3.3 [/pushMessage/login]
-  * 3.4 [/pushMessage/logout]
-  * 3.5 [/pushMessage/subscribed]
+  * 3.3 [/pushMessage/subscribed]
+  * 3.4 [/pushMessage/login]
+  * 3.5 [/pushMessage/logout]
 
 
 ## 1. Current internal related
@@ -132,7 +132,7 @@ public class ViewPushMessageDTO {
 
 - Display all Information about sent Messages. Will be used to track Messages. Optional -> Statistics!
 
-### 3.1 POST Firebase Token: /pushMessage/firebaseToken
+### 3.2 POST Firebase Token: /pushMessage/firebaseToken
 
 ----
   _Saves instanceID in Database_
@@ -188,3 +188,231 @@ JSON:
    _Maps instanceID with a PersistentToken via series._
   - instanceID (required)
   - series (optional)
+
+### DELETE Firebase Token: /pushMessage/firebaseToken
+
+----
+  _Deletes a instanceID/series relation in Database_
+
+* _**URL:**_  `/api/pushMessage/firebaseToken`
+
+* _**Method:**_  `DELETE`
+  
+*  **URL Params:**
+
+   _**Required:**_  `none`
+
+* _**Data Params:**_   `MapPushWithPersitentTokenDTO` -JSON (required)
+
+* _**Auth required:**_ `yes/no?`
+* _**Permission required:**_ `yes/no?`
+
+* **Success Response:**
+
+  * _**Code:**_ 200 <br />
+    _**Content:**_ `TODO`
+ 
+* **Error Response:**
+
+  * _**Code:**_ TODO <br />
+    _**Content:**_ `TODO`
+
+  OR
+
+  * _**Code:**_ 401 UNAUTHORIZED <br />
+    _**Content:**_ `TODO }`
+
+* **Content examples:**
+
+*One Object of MapPushWithPersistentTokenDTO*
+```
+public class MapPushWithPersitentTokenDTO {
+
+    private String instanceID;   //Firebase instanceID
+    private String series;       // PersistentToken->series
+}
+
+JSON:
+
+{
+   "instanceID" : "xxxInstanceID"
+   "series"     : "persistentToken->series"
+}
+```
+
+* **Notes:**
+
+   _Deletes Database entry based on instanceID_
+  - instanceID (required)
+  - series (not relevant)
+
+### 3.3 POST Change Subscription: /pushMessage/subscribed/{subscribed}
+
+----
+  _Subscribes/unsubscribes instanceID from Messaging Service_
+
+* _**URL:**_  `/api/pushMessage/subscribed/{subscribed}`
+
+* _**Method:**_  `POST`
+  
+*  **URL Params:**
+
+   _**Required:**_  `subscribed/:subscribed` -> (boolean(true/false)
+
+* _**Data Params:**_   `none`
+
+* _**Auth required:**_ `yes/no?`
+* _**Permission required:**_ `yes/no?`
+
+* **Success Response:**
+
+  * _**Code:**_ 200 <br />
+    _**Content:**_ `TODO`
+ 
+* **Error Response:**
+
+  * _**Code:**_ TODO <br />
+    _**Content:**_ `TODO`
+
+  OR
+
+  * _**Code:**_ 401 UNAUTHORIZED <br />
+    _**Content:**_ `TODO }`
+
+* **Content examples:**
+
+*One Object of MapPushWithPersistentTokenDTO*
+```
+public class MapPushWithPersitentTokenDTO {
+
+    private String instanceID;   //Firebase instanceID
+    private String series;       // PersistentToken->series
+}
+
+JSON:
+
+{
+   "instanceID" : "xxxInstanceID"
+   "series"     : "persistentToken->series"
+}
+```
+
+* **Notes:**
+
+  - instanceID (required)
+  - series (not relevant)
+
+### 3.4 POST Login: /pushMessage/login
+
+----
+  _Maps instanceID with series(Session) -relation_
+
+* _**URL:**_  `/api/pushMessage/login`
+
+* _**Method:**_  `POST`
+  
+*  **URL Params:**
+
+   _**Required:**_  `none`
+
+* _**Data Params:**_   `MapPushWithPersistentTokenDTO` - JSON
+
+* _**Auth required:**_ `yes/no?`
+* _**Permission required:**_ `yes/no?`
+
+* **Success Response:**
+
+  * _**Code:**_ 200 <br />
+    _**Content:**_ `TODO`
+ 
+* **Error Response:**
+
+  * _**Code:**_ TODO <br />
+    _**Content:**_ `TODO`
+
+  OR
+
+  * _**Code:**_ 401 UNAUTHORIZED <br />
+    _**Content:**_ `TODO }`
+
+* **Content examples:**
+
+*One Object of MapPushWithPersistentTokenDTO*
+```
+public class MapPushWithPersitentTokenDTO {
+
+    private String instanceID;   //Firebase instanceID
+    private String series;       // PersistentToken->series
+}
+
+JSON:
+
+{
+   "instanceID" : "xxxInstanceID"
+   "series"     : "persistentToken->series"
+}
+```
+
+* **Notes:**
+
+  - instanceID (required)
+  - series (required)
+
+### 3.5 POST Logout: /pushMessage/logout
+
+----
+  _Unloads instanceID with series(Session) -relation_
+
+* _**URL:**_  `/api/pushMessage/logout`
+
+* _**Method:**_  `POST`
+  
+*  **URL Params:**
+
+   _**Required:**_  `none`
+
+* _**Data Params:**_   `MapPushWithPersistentTokenDTO` - JSON
+
+* _**Auth required:**_ `yes/no?`
+* _**Permission required:**_ `yes/no?`
+
+* **Success Response:**
+
+  * _**Code:**_ 200 <br />
+    _**Content:**_ `TODO`
+ 
+* **Error Response:**
+
+  * _**Code:**_ TODO <br />
+    _**Content:**_ `TODO`
+
+  OR
+
+  * _**Code:**_ 401 UNAUTHORIZED <br />
+    _**Content:**_ `TODO }`
+
+* **Content examples:**
+
+*One Object of MapPushWithPersistentTokenDTO*
+```
+public class MapPushWithPersitentTokenDTO {
+
+    private String instanceID;   //Firebase instanceID
+    private String series;       // PersistentToken->series
+}
+
+JSON:
+
+{
+   "instanceID" : "xxxInstanceID"
+   "series"     : "persistentToken->series"
+}
+```
+
+* **Notes:**
+
+  - instanceID (required)
+  - series (required)
+
+
+
