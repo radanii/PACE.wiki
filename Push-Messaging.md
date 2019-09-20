@@ -5,146 +5,70 @@ This is the entry Page for the feature Push Messaging!
 # Content
 
 
-* 1 [Overview](https://github.com/radanii/PACE/wiki/Push-Messaging#1-overview)
-* 2 [Requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#2-requirements)
-  * 2.1 [Client Side Requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#21-client-side-requirements)
-  * 2.2 [Server Side requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#22-server-side-requirements)
-* 3 [Setting up](https://github.com/radanii/PACE/wiki/Push-Messaging#3-setting-up)
-  * 3.1 [Firebase Admin SDK](https://github.com/radanii/PACE/wiki/Push-Messaging#31-firebase-admin-sdk)
-  * 3.2 [Quick-Setup](https://github.com/radanii/PACE/wiki/Push-Messaging#32-quick-setup)
-  * 3.3 [Firebase with Maven](https://github.com/radanii/PACE/wiki/Push-Messaging#33-firebase-with-maven)
-    * 3.3.1 [Add dependencies to 'pom.xml'](https://github.com/radanii/PACE/wiki/Push-Messaging#331-add-dependencies-to-pomxml)
-    * 3.3.2 [Private Firebase-project Key](https://github.com/radanii/PACE/wiki/Push-Messaging#332-private-firebase-project-key)
-    * 3.3.3 [Init SDK](https://github.com/radanii/PACE/wiki/Push-Messaging#333-init-sdk)
-      * 3.3.3.1 [Using Enviroment Variables](https://github.com/radanii/PACE/wiki/Push-Messaging#3331-using-enviroment-variables)
-      * 3.3.3.2 [Using OAuth 2.0 refresh token - Currently used](https://github.com/radanii/PACE/wiki/Push-Messaging#3332-using-oauth-20-refresh-token---currently-used)
-    * 3.3.4 [Sending requests](https://github.com/radanii/PACE/wiki/Push-Messaging#334-sending-request)
+* 1 [Why Pushnotifications]
+* 2 [Velocity Pushnotifications]
 
-## 1. Overview
+## 1. Why Pushnotifications
 
-This Quick-Workflow is a summary of the Firebase-FCM documentation
--> https://firebase.google.com/docs/cloud-messaging
+Push Notifications are a good Way to address an user of an App directly and without a huge time delay.    
+  
+Possible Scenarios could be:
+* App has been updated    
+* Certain Service currently not availible    
+* Information request from the user (get my current Bank balance)    
+* Advertising    
 
-Firebase, in our Case, the FCM(Firebase Cloud Messaging) is a Service provided by Google to send Pushnotifications to users end devices.
+Each individual can decide whether he wants to subscribe to Pushnotifications and or choose certain groups of notifications(optional).
 
-## 2. Requirements
-### 2.1 Client Side Requirements
-Client Side Requirements
-  - Android 4.1 or higher
-  - Gradle
-  - Google Play Store App installed
+## 2. Velocity Pushnotifications
+The Backend will provide these following interfaces:
 
-### 2.2 Server Side Requirements
-  - Able to send properly formatted messages requests to the FCM-Backend
-  - Able to handle requests and resend them using exponential back-off, in order to handle different Status-Code responses
-  - Able to securely store server authorization credentials and client registration Tokens
+_**Messages to:**_ 
+* All users    
+* one or more groups(topics)    
+* one or more particular individuals (ex. Bike not properly injected into Station)  
 
-## 3. Setting up
-### 3.1 Firebase Admin SDK
+  
+_**Possible Groups could be:**_
+* ALL users
+* logged IN users
+* logged OUT users
+* users that reserved Bikes
+* currently driving users (??? Security? It's not allowed to look on the Phone while driving, or whatch out: Police on xy Street, drive Safe)
+* new Users (ex. first four weeks from subscription, Tutorial-Style???)
+* advertising-group
+* private customers
+* Company customers
+* Station Groups (subscribe to one or many "favorite" - stations)
+* tbc...
 
-The Firebase Admin SDK handles authenticating, sending messages and managing topics
-If Firebase Admin SDK is not desired, you can use the plain HTTP v1. API.
-Firebase Admin SDK is build on top of the HTTP v1. API.
+_**For Velocity, these are possible use-cases:**_
 
-### 3.2 Quick-Setup
+_**For All Users:**_
+* Update notes
+* Christmas wishes
+* Big changes (new Station, new Bikes, new Pricing)
 
-**Quick Server Side Workflow:**
+_**Individual users:**_
+* Time reminder(U have only 5 minutes of free riding time left)
+* Bike battery low, get to next station unless u want to push
 
-  1. Add Firebase dependencies to 'pom.xml'
-  2. Get a private_access-Key for FCM through the Firebase Web-App (Firebase needs some Authentication for the relation: Server<->Client-App)
-  3. Initialize the Firebase SDKs
-  4. Send Notifications, Data, requests
+_**Station Notifications:**_
+* Station is shutdown
+* Station is again usable
+* Station is full(can't stop your ride here)
+* Station is empty(can't start your ride here)    
+optional:
+* Preferred destination station is full of Bikes(needs implementation of destination station)
 
-### 3.3 Firebase with Maven
-#### 3.3.1 Add dependencies to 'pom.xml'
-**1. Add dependencies to 'pom.xml'**
-```    <dependency>
-   <groupId>com.google.firebase</groupId>
-   <artifactId>firebase-admin</artifactId>
-   <version>6.9.0</version>
-   </dependency>
-```
+_**Bike Notifications:**_
+* Bike not properly inserted into station
+* Bike only 10% battery.
+* Bike out of range/borders(u can't drive to Cologne from Aachen)
 
-#### 3.3.2 Private Firebase-project Key
-In order to call the Firebase API we do need authorization.
-The authorization is handled via Googles "Service Accounts".
-The private Key is stored as JSON and needs to be safely stored.
-The Key can NOT be changed.
-In order to get a new private Key, you have to create a new Firebase Project.
+_**Reservation:**_
+* Reservation Status (u have only 5 minutes left, hurry up!)
+* Reservation cancelled due to timeout(more than 15m?)
+* Resevation successful
 
-### 3.3.3 Init SDK
-**There are 2 Options to get access to the private Key:**
-
-#### 3.3.3.1 Using Enviroment Variables
-_Set the enviroment variable GOOGLE_APPLICATION_CREDENTIALS to the file path of the Service Accounts JSON-File_
-
-**UNIX **: `export GOOGLE_APPLICATION_CREDENTIALS="/path/to/file/service-account-file.json"`    
-**WIN **: `$env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\to\file\service-account-file.json"`    
-**This Method is recommended by Firebase due to higher Security**
-
-**Initialize SDK:**
-
-```    
-FirebaseOptions options = new FirebaseOptions.Builder()    
-                .setCredentials(GoogleCredentials.getApplicationDefault())    
-                .setDatabaseUrl("https://<DATABASE_NAME>.firebaseio.com/")    
-                .build();    
-
-                FirebaseApp.initializeApp(options);    
-
-```  
-
-#### 3.3.3.2 Using OAuth 2.0 refresh token - Currently used
-_Access the 'service-account-file.json' directly in the Code:_
-```
-FileInputStream refreshToken = new FileInputStream("path/to/refreshToken.json");  // This Line changed
-
-            FirebaseOptions options = new FirebaseOptions.Builder()
-              .setCredentials(GoogleCredentials.fromStream(refreshToken))
-              .setDatabaseUrl("https://<DATABASE_NAME>.firebaseio.com/")
-              .build();
-
-              FirebaseApp.initializeApp(options);
-```    
-
-### 3.3.4 Sending request
-
-Docs -> https://firebase.google.com/docs/cloud-messaging/send-message    
-Through the Firebase SDK we can send to these Targets:
-- Topic Names
-- Conditions
-- Device Registration Tokens
-
-- Device group names (Node.js only)
-
-Sending Request will be handled by the Firebase SDK.    
-If u dont want to let the Firebase SDK handle the request, you have to use the HTTP v1. API    
-Basically it is a HTTP-POST request sending JSON Data.    
-
-We can send Data or Notifications.    
-    
-**Sending to specific Device Registration Tokens:**     
-```
-// This registration token comes from the client FCM SDKs. This Token is unique for an installed App on a particular Device.
-            String registrationToken = "YOUR_REGISTRATION_TOKEN";
-
-            // See documentation on defining a message payload.
-
-            Notification myPushNotification = new Notification("Title", "BodyMessage");
-
-            Message message = Message.builder()
-            .setNotification(myPushNotification)      // Will be handled by Android
-            .putData("score", "850")                  // needs to be handled by Client-Code
-            .putData("time", "2:45")
-            .setToken(registrationToken)
-            .build();
-
-            // Send a message to the device corresponding to the provided
-            // registration token.
-            String response = FirebaseMessaging.getInstance().send(message);
-            // Response is a message ID string.
-            System.out.println("Successfully sent message: " + response);
-```
-On success, each send method returns a message ID.
-The Firebase Admin SDK returns the ID string in the format projects/{project_id}/messages/{message_id}.    
-The HTTP protocol response is a single JSON key.
+**TBC...**
