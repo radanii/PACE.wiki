@@ -1,12 +1,12 @@
 **[HOME](https://github.com/radanii/PACE/wiki/Home)** > **[Push Messaging](https://github.com/radanii/PACE/wiki/Push-Messaging)**
 
-This is the entry Page for the Feature Push Messaging!
+This is the entry Page for the feature Push Messaging!
 
 * 1 [Contents](https://github.com/radanii/PACE/wiki/Push-Messaging#1-overview)
 * 2 [Requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#2-requirements)
   * 2.1 [Client Side Requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#21-client-side-requirements)
   * 2.2 [Server Side requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#22-server-side-requirements)
-* 3 [Setting up](https://github.com/radanii/PACE/wiki/Push-Messaging#22-server-side-requirements)
+* 3 [Setting up](https://github.com/radanii/PACE/wiki/Push-Messaging#3-setting-up)
   * 3.1 [Firebase Admin SDK](https://github.com/radanii/PACE/wiki/Push-Messaging#31-firebase-admin-sdk)
   * 3.2 Quick-Setup
   * 3.3 Firebase with Maven
