@@ -2,7 +2,10 @@
 
 This is the entry Page for the feature Push Messaging!
 
-* 1 [Contents](https://github.com/radanii/PACE/wiki/Push-Messaging#1-overview)
+# Content
+
+
+* 1 [Overview](https://github.com/radanii/PACE/wiki/Push-Messaging#1-overview)
 * 2 [Requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#2-requirements)
   * 2.1 [Client Side Requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#21-client-side-requirements)
   * 2.2 [Server Side requirements](https://github.com/radanii/PACE/wiki/Push-Messaging#22-server-side-requirements)
