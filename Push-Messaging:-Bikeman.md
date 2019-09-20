@@ -4,16 +4,16 @@ This is the entry Page for the Feature Push Messaging!
 
 #Content
 
-* 1 [Concept](https://github.com/radanii/PACE/wiki/Push-Messaging#1-overview)
-  * 1.1 [Database]
-  * 1.2 [Workflow]
-* 2 [Implementation]
-  * 2.1 [router.js]
-  * 2.2 [service.js]
-  * 2.3 [controller.js]
-  * 2.4 [REST-Controller]
-  * 2.5 [Service-Class]
-  * 2.6 [Repository]
+* 1 [Concept](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#1-concept)
+  * 1.1 [Database](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#11-database)
+  * 1.2 [Workflow](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#12-workflow)
+* 2 [Implementation](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#2-implementation)
+  * 2.1 [router.js](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#21-routerjs)
+  * 2.2 [service.js](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#22-servicejs)
+  * 2.3 [controller.js](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#23-controllerjs)
+  * 2.4 [REST-Controller](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#24-rest-controller)
+  * 2.5 [Service-Class](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#25-service-class)
+  * 2.6 [Repository](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-Bikeman#26-repository)
 
 
 ## 1. Concept
