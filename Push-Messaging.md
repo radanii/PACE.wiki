@@ -5,8 +5,8 @@ This is the entry Page for the feature Push Messaging!
 # Content
 
 
-* 1 [Why Pushnotifications]
-* 2 [Velocity Pushnotifications]
+* 1 [Why Pushnotifications](https://github.com/radanii/PACE/wiki/Push-Messaging#1-why-pushnotifications)
+* 2 [Velocity Pushnotifications](https://github.com/radanii/PACE/wiki/Push-Messaging#2-velocity-pushnotifications)
 
 ## 1. Why Pushnotifications
 
