@@ -2,21 +2,21 @@
 
 # Content
 
-* 1 [Current internal related]()
-* 2 [Current external related]()
-* 3 [Details]()
-  * 3.1 [Pushmessage History : /pushMessage]
-    * 3.1.1 [GET]()
-    * 3.1.2 [POST]()
-  * 3.2 [/pushMessage/firebaseToken]
-    * 3.2.1 [POST]()
-    * 3.2.2 [DELETE]()
-  * 3.3 [/pushMessage/subscribed]
-    * 3.3.1 [POST]
-  * 3.4 [/pushMessage/login]
-    * 3.4.1 [POST]
-  * 3.5 [/pushMessage/logout]
-    * 3.5.1 [POST]
+* 1 [Current internal related](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#1-current-internal-related)
+* 2 [Current external related](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#2-current-external-related)
+* 3 [Details](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#3-details)
+  * 3.1 [Pushmessage History : /pushMessage](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#31-pushmessage-history)
+    * 3.1.1 [GET](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#311-get)
+    * 3.1.2 [POST](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#332-post)
+  * 3.2 [/pushMessage/firebaseToken](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#32-firebase-token)
+    * 3.2.1 [POST](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#321-post)
+    * 3.2.2 [DELETE](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#322-delete)
+  * 3.3 [/pushMessage/subscribed](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#33-change-subscription)
+    * 3.3.1 [POST](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#331-post)
+  * 3.4 [/pushMessage/login](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#34-login)
+    * 3.4.1 [POST](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#341-post)
+  * 3.5 [/pushMessage/logout](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#35-logout)
+    * 3.5.1 [POST](https://github.com/radanii/PACE/wiki/Push-Messaging%3A-API-Doc#351-post)
 
 
 ## 1. Current internal related
